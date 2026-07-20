@@ -1,0 +1,219 @@
+{
+  "baseline": {
+    "system": "Baseline_NoCascade",
+    "results": [
+      {
+        "episode_id": "cascade_001",
+        "task_type": "cascade",
+        "expected": "Beijing",
+        "predicted": "Beijing",
+        "correct": true,
+        "notes": []
+      },
+      {
+        "episode_id": "cascade_002",
+        "task_type": "cascade",
+        "expected": "Hangzhou",
+        "predicted": "Beijing",
+        "correct": false,
+        "notes": [
+          "Cascade failed: expected derived value not found"
+        ]
+      },
+      {
+        "episode_id": "deletion_001",
+        "task_type": "deletion",
+        "expected": null,
+        "predicted": 15,
+        "correct": false,
+        "notes": [
+          "Deletion failed: expected UNKNOWN but got value"
+        ]
+      },
+      {
+        "episode_id": "tracking_001",
+        "task_type": "tracking",
+        "expected": 25000,
+        "predicted": 25000,
+        "correct": true,
+        "notes": []
+      },
+      {
+        "episode_id": "exact_001",
+        "task_type": "exact_recall",
+        "expected": "Alice",
+        "predicted": "Alice",
+        "correct": true,
+        "notes": []
+      },
+      {
+        "episode_id": "cascade_003",
+        "task_type": "cascade",
+        "expected": "Shanghai",
+        "predicted": null,
+        "correct": false,
+        "notes": [
+          "Cascade failed: expected derived value not found"
+        ]
+      },
+      {
+        "episode_id": "absence_001",
+        "task_type": "absence",
+        "expected": "Shenzhen",
+        "predicted": null,
+        "correct": false,
+        "notes": []
+      },
+      {
+        "episode_id": "cascade_004",
+        "task_type": "cascade",
+        "expected": "Chengdu",
+        "predicted": null,
+        "correct": false,
+        "notes": [
+          "Cascade failed: expected derived value not found"
+        ]
+      }
+    ],
+    "stats": {
+      "absence": {
+        "correct": 0,
+        "total": 1,
+        "accuracy": 0.0
+      },
+      "deletion": {
+        "correct": 0,
+        "total": 1,
+        "accuracy": 0.0
+      },
+      "cascade": {
+        "correct": 1,
+        "total": 4,
+        "accuracy": 0.25
+      },
+      "tracking": {
+        "correct": 1,
+        "total": 1,
+        "accuracy": 1.0
+      },
+      "exact_recall": {
+        "correct": 1,
+        "total": 1,
+        "accuracy": 1.0
+      },
+      "overall": {
+        "correct": 3,
+        "total": 8,
+        "accuracy": 0.375
+      }
+    }
+  },
+  "scs_magma": {
+    "system": "SCS-MAGMA",
+    "results": [
+      {
+        "episode_id": "cascade_001",
+        "task_type": "cascade",
+        "expected": "Beijing",
+        "predicted": "Beijing",
+        "correct": true,
+        "notes": []
+      },
+      {
+        "episode_id": "cascade_002",
+        "task_type": "cascade",
+        "expected": "Hangzhou",
+        "predicted": "Hangzhou",
+        "correct": true,
+        "notes": []
+      },
+      {
+        "episode_id": "deletion_001",
+        "task_type": "deletion",
+        "expected": null,
+        "predicted": null,
+        "correct": true,
+        "notes": []
+      },
+      {
+        "episode_id": "tracking_001",
+        "task_type": "tracking",
+        "expected": 25000,
+        "predicted": 25000,
+        "correct": true,
+        "notes": []
+      },
+      {
+        "episode_id": "exact_001",
+        "task_type": "exact_recall",
+        "expected": "Alice",
+        "predicted": "Alice",
+        "correct": true,
+        "notes": []
+      },
+      {
+        "episode_id": "cascade_003",
+        "task_type": "cascade",
+        "expected": "Shanghai",
+        "predicted": null,
+        "correct": false,
+        "notes": [
+          "Cascade failed: expected derived value not found"
+        ]
+      },
+      {
+        "episode_id": "absence_001",
+        "task_type": "absence",
+        "expected": "Shenzhen",
+        "predicted": "Shenzhen",
+        "correct": true,
+        "notes": []
+      },
+      {
+        "episode_id": "cascade_004",
+        "task_type": "cascade",
+        "expected": "Chengdu",
+        "predicted": "Chengdu",
+        "correct": true,
+        "notes": []
+      }
+    ],
+    "stats": {
+      "absence": {
+        "correct": 1,
+        "total": 1,
+        "accuracy": 1.0
+      },
+      "deletion": {
+        "correct": 1,
+        "total": 1,
+        "accuracy": 1.0
+      },
+      "cascade": {
+        "correct": 3,
+        "total": 4,
+        "accuracy": 0.75
+      },
+      "tracking": {
+        "correct": 1,
+        "total": 1,
+        "accuracy": 1.0
+      },
+      "exact_recall": {
+        "correct": 1,
+        "total": 1,
+        "accuracy": 1.0
+      },
+      "overall": {
+        "correct": 7,
+        "total": 8,
+        "accuracy": 0.875
+      }
+    }
+  },
+  "comparison": {
+    "baseline_overall": 0.375,
+    "scs_overall": 0.875,
+    "improvement": 0.5
+  }
+}

@@ -1,0 +1,71 @@
+# Person location and related predicates schema
+# Defines cascade rules for personal information changes
+
+EntityType: Person
+Predicates:
+  physical_location:
+    type: GeoEntity
+    cascade_affects:
+      - predicate: insurance_location
+        mechanism: default_same
+        confidence_transfer: 0.85
+        requires_confirmation: true
+        description: "工作地变更通常伴随社保缴纳地变更"
+      
+      - predicate: tax_jurisdiction
+        mechanism: default_same
+        confidence_transfer: 0.90
+        requires_confirmation: true
+        description: "居住地决定纳税管辖地"
+      
+      - predicate: commute_duration
+        mechanism: invalidate
+        confidence_transfer: 0.0
+        requires_confirmation: false
+        description: "搬家后通勤时长必然变化，旧值失效"
+      
+      - predicate: commute_mode
+        mechanism: invalidate
+        confidence_transfer: 0.0
+        requires_confirmation: false
+        description: "搬家后通勤方式可能变化"
+      
+      - predicate: housing_fund_location
+        mechanism: default_same
+        confidence_transfer: 0.80
+        requires_confirmation: true
+        description: "公积金缴纳地通常随工作地变更"
+
+  employment_status:
+    type: EmploymentType
+    cascade_affects:
+      - predicate: insurance_location
+        mechanism: derive_from
+        confidence_transfer: 0.75
+        requires_confirmation: true
+        description: "在职状态影响社保缴纳地规则"
+        external_lookup: "employment_insurance_policy"
+      
+      - predicate: tax_type
+        mechanism: derive_from
+        confidence_transfer: 0.85
+        requires_confirmation: false
+        description: "雇佣类型决定纳税类型"
+        external_lookup: "employment_tax_policy"
+
+  salary_base:
+    type: number
+    cascade_affects:
+      - predicate: social_insurance_base
+        mechanism: derive_from
+        confidence_transfer: 0.95
+        requires_confirmation: false
+        description: "社保基数通常按工资基数计算"
+        external_lookup: "salary_to_insurance_base"
+      
+      - predicate: housing_fund_base
+        mechanism: derive_from
+        confidence_transfer: 0.95
+        requires_confirmation: false
+        description: "公积金基数通常按工资基数计算"
+        external_lookup: "salary_to_housing_fund_base"
